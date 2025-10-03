@@ -3,7 +3,7 @@
 // Função para validar o valor digitado
 function validarEntrada($valor) {
     if (!is_numeric($valor) || $valor <= 0) {
-        exibirMensagem("❌ Valor inválido. Digite um número maior que zero.");
+        exibirMensagem("Valor inválido. Digite um número maior que zero.");
     }
 }
 
@@ -23,7 +23,7 @@ validarEntrada($valor);
 
 // Valida a moeda selecionada
 if (!$moeda || !in_array($moeda, ['dolar', 'euro', 'aud'])) {
-    exibirMensagem("❌ Moeda não selecionada ou inválida.");
+    exibirMensagem(" Moeda não selecionada ou inválida.");
 }
 
 // Define a taxa de câmbio e o símbolo da moeda
@@ -45,6 +45,28 @@ $valorConvertido = $valor / $taxa;
 $valorRealFormatado = 'R$ ' . number_format($valor, 2, ',', '.');
 $valorConvertidoFormatado = $simbolo . ' ' . number_format($valorConvertido, 2, ',', '.');
 
+function converterParaDolar($valorEmReais) {
+    $taxaDolar = 5.00; // 1 USD = R$ 5.00
+    return $valorEmReais / $taxaDolar;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -60,7 +82,7 @@ $valorConvertidoFormatado = $simbolo . ' ' . number_format($valorConvertido, 2, 
         <p><strong>Valor em Reais:</strong> <?= $valorRealFormatado ?></p>
         <p><strong>Valor Convertido:</strong> <?= $valorConvertidoFormatado ?></p>
         <br>
-        <a href="index.php">🔁 Fazer nova conversão</a>
+        <a href="index.php"> Fazer nova conversão </a>
     </div>
 </body>
 </html>
