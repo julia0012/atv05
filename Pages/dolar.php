@@ -55,7 +55,10 @@ $taxaEuro = 5.30;
 return $valorEmReais / $taxaEuro
 }
 
-
+function converterParaAud($valorEmReais){
+$taxaAud = 3.20; 
+return $valorEmReais / $taxaAud
+}
 
 
 
