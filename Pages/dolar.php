@@ -10,7 +10,7 @@ function validarEntrada($valor) {
 // Função para exibir mensagens 
 function exibirMensagem($mensagem) {
     echo "<p>$mensagem</p>";
-    echo '<a href="index.php">Voltar</a>';
+    echo '<a href="index.php"> Voltar </a>';
     exit;
 }
 
@@ -45,32 +45,25 @@ $valorConvertido = $valor / $taxa;
 $valorRealFormatado = 'R$ ' . number_format($valor, 2, ',', '.');
 $valorConvertidoFormatado = $simbolo . ' ' . number_format($valorConvertido, 2, ',', '.');
 
+// Converte de Real para Dólar
 function converterParaDolar($valorEmReais) {
-    $taxaDolar = 5.00; // 1 USD = R$ 5.00
+    $taxaDolar = 0;
     return $valorEmReais / $taxaDolar;
 }
 
-function converterParaEuro($valorEmReais){
-$taxaEuro = 5.30; 
-return $valorEmReais / $taxaEuro
+// Converte de Real para Euro
+function converterParaEuro($valorEmReais) {
+    $taxaEuro = 0;
+    return $valorEmReais / $taxaEuro;
 }
-
+// Converte de Real para Aud
 function converterParaAud($valorEmReais){
-$taxaAud = 3.20; 
-return $valorEmReais / $taxaAud
+$taxaAud = 0; 
+return $valorEmReais / $taxaAud;
 }
 
-
-
-
-
-
-
-
-
-
-
-
+// URL da API
+$url = "https://cdn.moneyconvert.net/api/latest.json";
 
 
 ?>
@@ -81,6 +74,7 @@ return $valorEmReais / $taxaAud
     <meta charset="UTF-8">
     <title>Resultado da Conversão</title>
     <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
     <div class="container">
@@ -88,7 +82,7 @@ return $valorEmReais / $taxaAud
         <p><strong>Valor em Reais:</strong> <?= $valorRealFormatado ?></p>
         <p><strong>Valor Convertido:</strong> <?= $valorConvertidoFormatado ?></p>
         <br>
-        <a href="index.php"> Fazer nova conversão </a>
+        <a href="../index.html"> Fazer nova conversão </a>
     </div>
 </body>
 </html>
