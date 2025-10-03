@@ -3,35 +3,38 @@
 // Função para validar o valor digitado
 function validarEntrada($valor) {
     if (!is_numeric($valor) || $valor <= 0) {
-        echo "<p>❌ Valor inválido. Digite um número maior que zero.</p>";
-        echo '<a href="index.php">Voltar</a>';
-        exit;
+        exibirMensagem("❌ Valor inválido. Digite um número maior que zero.");
     }
+}
+
+// Função para exibir mensagens 
+function exibirMensagem($mensagem) {
+    echo "<p>$mensagem</p>";
+    echo '<a href="index.php">Voltar</a>';
+    exit;
 }
 
 // Captura os dados enviados pelo formulário
 $valor = $_POST['valor'] ?? null;
 $moeda = $_POST['moeda'] ?? null;
 
-// Validação usando a função
+// Valida o valor
 validarEntrada($valor);
 
-// Validação da moeda (sem função)
+// Valida a moeda selecionada
 if (!$moeda || !in_array($moeda, ['dolar', 'euro', 'aud'])) {
-    echo "<p>❌ Moeda não selecionada ou inválida.</p>";
-    echo '<a href="index.php">Voltar</a>';
-    exit;
+    exibirMensagem("❌ Moeda não selecionada ou inválida.");
 }
 
-// Define a taxa de câmbio conforme a moeda escolhida
+// Define a taxa de câmbio e o símbolo da moeda
 if ($moeda === 'dolar') {
-    $taxa = 5.00; // Exemplo: 1 USD = 5.00 BRL
+    $taxa = 5.00;
     $simbolo = 'US$';
 } elseif ($moeda === 'euro') {
-    $taxa = 5.30; // Exemplo: 1 EUR = 5.30 BRL
+    $taxa = 5.30;
     $simbolo = '€';
 } elseif ($moeda === 'aud') {
-    $taxa = 3.20; // Exemplo: 1 AUD = 3.20 BRL
+    $taxa = 3.20;
     $simbolo = 'A$';
 }
 
@@ -57,7 +60,7 @@ $valorConvertidoFormatado = $simbolo . ' ' . number_format($valorConvertido, 2, 
         <p><strong>Valor em Reais:</strong> <?= $valorRealFormatado ?></p>
         <p><strong>Valor Convertido:</strong> <?= $valorConvertidoFormatado ?></p>
         <br>
-        <a href="index.php"> Fazer nova conversão</a>
+        <a href="index.php">🔁 Fazer nova conversão</a>
     </div>
 </body>
 </html>
