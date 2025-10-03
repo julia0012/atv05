@@ -50,7 +50,10 @@ function converterParaDolar($valorEmReais) {
     return $valorEmReais / $taxaDolar;
 }
 
-
+function converterParaEuro($valorEmReais){
+$taxaEuro = 5.30; 
+return $valorEmReais / $taxaEuro
+}
 
 
 
