@@ -1,5 +1,6 @@
 <?php
 
+
 // Função para validar o valor digitado
 function validarEntrada($valor) {
     if (!is_numeric($valor) || $valor <= 0) {
