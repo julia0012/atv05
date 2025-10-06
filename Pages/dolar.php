@@ -29,13 +29,13 @@ if (!$moeda || !in_array($moeda, ['dolar', 'euro', 'aud'])) {
 
 // Define a taxa de câmbio e o símbolo da moeda
 if ($moeda === 'dolar') {
-    $taxa = 5.00;
+    $taxa = 5.34;
     $simbolo = 'US$';
 } elseif ($moeda === 'euro') {
-    $taxa = 5.30;
+    $taxa = 6.28;
     $simbolo = '€';
 } elseif ($moeda === 'aud') {
-    $taxa = 3.20;
+    $taxa = 3.52;
     $simbolo = 'A$';
 }
 
